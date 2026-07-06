@@ -10,7 +10,7 @@
             color: white;
             font-family: Arial, sans-serif;
             margin: 0;
-            padding: 20px;
+            padding: 15px;
             display: flex;
             justify-content: center;
         }
@@ -20,121 +20,126 @@
             border-radius: 20px;
             max-width: 500px;
             width: 100%;
-            box-shadow: 0 0 20px rgba(0,255,255,.15);
-            border: 1px solid rgba(0, 229, 255, 0.2);
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.2);
+            border: 1px solid rgba(0, 229, 255, 0.1);
         }
-        h1 { text-align: center; color: #00e5ff; margin-bottom: 5px; text-transform: uppercase; font-size: 24px; text-shadow: 0 0 10px rgba(0,229,255,0.4); }
-        .quote { text-align: center; font-style: italic; color: #888; font-size: 12px; margin-bottom: 20px; line-height: 1.4; }
-        .status-header { background: rgba(255,255,255,0.02); padding: 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 20px; }
-        .status-line { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 15px; }
-        .status-line strong { color: #a0aec0; }
-        .status-val { color: #fff; font-weight: bold; }
-        .rank-badge { color: #ffb703; text-shadow: 0 0 5px rgba(255,183,3,0.5); }
+        h1 { text-align: center; color: #00e5ff; margin-bottom: 5px; font-size: 24px; text-shadow: 0 0 10px rgba(0,229,255,0.4); }
+        .quote { text-align: center; font-style: italic; color: #888; font-size: 11px; margin-bottom: 20px; line-height: 1.4; }
         
-        .xp-container { margin-bottom: 25px; }
-        .xp-text { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; color: #a0aec0; font-weight: bold; }
-        .xp-bg { width: 100%; height: 20px; background: #1a202c; border-radius: 20px; overflow: hidden; border: 1px solid #2d3748; }
-        .barra { height: 100%; width: 0%; background: linear-gradient(90deg, #00ff88, #00e5ff); transition: width 0.3s ease; box-shadow: 0 0 8px #00ff88; }
+        .tabs { display: flex; gap: 5px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 5px; }
+        .tab-btn { background: #1f293d; color: #a0aec0; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 12px; white-space: nowrap; }
+        .tab-btn.active { background: #00e5ff; color: #0b0f19; box-shadow: 0 0 10px rgba(0,229,255,0.3); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .status-header { background: rgba(0, 229, 255, 0.05); padding: 12px; border-radius: 12px; border: 1px solid rgba(0,229,255,0.2); margin-bottom: 15px; }
+        .status-line { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 14px; }
+        .status-val { color: #00e5ff; font-weight: bold; }
         
-        .section-title { border-bottom: 2px solid #00e5ff; padding-bottom: 5px; margin: 30px 0 15px 0; color: #00e5ff; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; }
-        .points-available { text-align: center; color: #ffb703; font-weight: bold; margin-bottom: 15px; background: rgba(255,183,3,0.1); padding: 8px; border-radius: 10px; font-size: 14px; border: 1px dashed rgba(255,183,3,0.3); }
+        .xp-container { margin-bottom: 20px; }
+        .xp-text { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+        .xp-bg { width: 100%; height: 18px; background: #222; border-radius: 20px; overflow: hidden; border: 1px solid #333; }
+        .barra { height: 100%; width: 0%; background: #00ff88; transition: width 0.3s ease; box-shadow: 0 0 8px #00ff88; }
         
-        .stat-row { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 12px; margin-bottom: 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.02); }
+        .section-title { border-bottom: 1px solid rgba(0,229,255,0.3); padding-bottom: 5px; margin: 20px 0 12px 0; color: #00e5ff; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; }
+        .points-available { text-align: center; color: #ffb703; font-weight: bold; margin-bottom: 15px; background: rgba(255,183,3,0.1); padding: 8px; border-radius: 10px; font-size: 13px; }
+        
+        .stat-row { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 10px; margin-bottom: 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); }
         .stat-info { display: flex; flex-direction: column; width: 70%; }
-        .stat-name { font-weight: bold; font-size: 15px; }
-        .stat-desc { font-size: 11px; color: #a0aec0; margin-top: 2px; }
-        .stat-controls { display: flex; align-items: center; gap: 12px; }
-        .stat-value { font-size: 18px; color: #00e5ff; font-weight: bold; min-width: 20px; text-align: center; }
-        .btn-add { background: #00e5ff; border: none; padding: 4px 10px; font-size: 16px; border-radius: 6px; font-weight: bold; cursor: pointer; color: #0b0f19; transition: 0.2s; }
-        .btn-add:disabled { background: #2d3748; color: #4a5568; cursor: not-allowed; }
+        .stat-name { font-weight: bold; font-size: 14px; }
+        .stat-desc { font-size: 11px; color: #aaa; margin-top: 2px; }
+        .stat-controls { display: flex; align-items: center; gap: 10px; }
+        .stat-value { font-size: 16px; color: #00e5ff; font-weight: bold; min-width: 20px; text-align: center; }
+        .btn-add { background: #00e5ff; border: none; padding: 4px 10px; font-size: 14px; border-radius: 5px; font-weight: bold; cursor: pointer; color: #0b0f19; }
+        .btn-add:disabled { background: #334155; color: #64748b; cursor: not-allowed; }
+
+        .mission-box { background: rgba(255,255,255,0.02); border-left: 4px solid #00e5ff; padding: 12px; margin-bottom: 10px; border-radius: 0 10px 10px 0; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255,255,255,0.05); border-left-width: 4px; }
+        .btn-action { background: #ffb703; border: none; padding: 8px 12px; border-radius: 5px; font-weight: bold; cursor: pointer; color: #0b0f19; font-size: 12px; }
         
-        .mission-box { background: rgba(0,229,255,0.03); border-left: 4px solid #00e5ff; padding: 12px; margin-bottom: 10px; border-radius: 0 10px 10px 0; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255,255,255,0.02); border-left: 4px solid #00e5ff; }
-        .btn-action { background: #00ff88; border: none; padding: 8px 12px; border-radius: 6px; font-weight: bold; cursor: pointer; color: #0b0f19; font-size: 13px; }
-        .btn-secundar { background: rgba(0, 229, 255, 0.2); color: #00e5ff; border: 1px solid #00e5ff; padding: 6px 10px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12px; }
-        
-        .map-box { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255,255,255,0.08); padding: 12px; border-radius: 10px; text-align: center; font-weight: bold; color: #a0aec0; }
-        .map-active { background: rgba(0, 255, 136, 0.08); border-color: #00ff88; color: #00ff88; text-shadow: 0 0 5px rgba(0,255,136,0.3); }
-        
+        .map-box { background: rgba(255,255,255,0.02); padding: 12px; border-radius: 10px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.05); }
+        .map-box.active { border-color: #00ff88; background: rgba(0,255,136,0.03); }
         .inventory-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .inv-item { background: rgba(255,255,255,0.04); padding: 8px; border-radius: 8px; font-size: 13px; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.03); }
-        .inv-check { color: #00ff88; font-weight: bold; margin-right: 4px; }
+        .inv-item { background: rgba(255,255,255,0.04); padding: 8px; border-radius: 8px; font-size: 13px; display: flex; align-items: center; gap: 5px; }
         
-        .title-item { background: rgba(255, 255, 255, 0.02); padding: 10px; border-radius: 8px; margin-bottom: 6px; font-size: 13px; color: #718096; display: flex; justify-content: space-between; }
-        .title-unlocked { color: #ffb703; font-weight: bold; background: rgba(255, 183, 3, 0.05); border: 1px solid rgba(255, 183, 3, 0.2); }
-        
-        .btn-reset { background: transparent; color: #fc8181; border: 1px solid #fc8181; padding: 8px 15px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 30px; font-size: 12px; transition: 0.2s; }
-        .btn-reset:hover { background: rgba(252, 129, 129, 0.1); }
+        .title-item { background: rgba(255,255,255,0.02); padding: 10px; border-radius: 8px; margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; }
+        .title-unlocked { color: #ffb703; font-weight: bold; }
+        .title-locked { color: #555; font-style: italic; }
+
+        .btn-reset { background: transparent; color: #ef4444; border: 1px solid #ef4444; padding: 8px; border-radius: 8px; width: 100%; margin-top: 15px; cursor: pointer; font-size: 11px; }
     </style>
 </head>
 <body>
     <div class="card">
         <h1>🛡️ PROJETO ASCENSÃO</h1>
         <div class="quote">"Você não evolui porque passou tempo treinando. Você evolui porque se tornou capaz de fazer o que antes era impossível."</div>
-        
-        <!-- CASTLE STATUS PANEL -->
-        <div class="status-header">
-            <div class="status-line"><strong>Nome:</strong> <span class="status-val">Projeto Ascensão</span></div>
-            <div class="status-line"><strong>Classe:</strong> <span class="status-val">Aprendiz</span></div>
-            <div class="status-line"><strong>Rank:</strong> <span class="status-val rank-badge" id="lbl-rank">E</span></div>
-            <div class="status-line"><strong>Nível:</strong> <span class="status-val" id="lbl-nivel">1/100</span></div>
-            <div class="status-line" style="margin-bottom: 0;"><strong style="font-size: 12px;">Objetivo Final:</strong> <span class="status-val" style="font-size: 11px; text-align: right; width: 70%; color: #cbd5e0;">Tornar-se profissional sem depender de tutoriais.</span></div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('tab-status')">👤 Status</button>
+            <button class="tab-btn" onclick="switchTab('tab-missoes')">⚔️ Missões</button>
+            <button class="tab-btn" onclick="switchTab('tab-inventario')">🎒 Inventário</button>
+            <button class="tab-btn" onclick="switchTab('tab-mundo')">🗺️ Mundo</button>
+            <button class="tab-btn" onclick="switchTab('tab-titulos')">🏆 Títulos</button>
         </div>
 
-        <!-- XP SYSTEM -->
-        <div class="xp-container">
-            <div class="xp-text"><span>SISTEMA DE EVOLUÇÃO (XP REAL DA EXECUÇÃO)</span><span id="lbl-xp">0 / 100</span></div>
-            <div class="xp-bg"><div class="barra" id="barra-xp"></div></div>
+        <div id="tab-status" class="tab-content active">
+            <div class="status-header">
+                <div class="status-line"><span>Nome:</span> <span class="status-val">Projeto Ascensão</span></div>
+                <div class="status-line"><span>Classe:</span> <span class="status-val">Aprendiz</span></div>
+                <div class="status-line"><span>Nível:</span> <span class="status-val" id="lbl-nivel">1 / 100</span></div>
+                <div class="status-line"><span>Rank Atual:</span> <span id="lbl-rank" style="color:#ffb703; font-weight:bold;">E</span></div>
+            </div>
+
+            <div class="xp-container">
+                <div class="xp-text"><span>SISTEMA DE XP REAL (EXECUÇÃO)</span><span id="lbl-xp">0 / 100</span></div>
+                <div class="xp-bg"><div class="barra" id="barra-xp"></div></div>
+            </div>
+
+            <div class="section-title">❤️ Atributos</div>
+            <div class="points-available">PONTOS DISPONÍVEIS: <span id="lbl-pontos">5</span></div>
+            <div id="container-atributos"></div>
         </div>
 
-        <!-- MAPA / REGION -->
-        <div class="section-title">🗺️ Mapa Atual</div>
-        <div class="map-box" id="box-mapa">🌱 Região 1 - Fundamentos (Lv. 1–20)</div>
+        <div id="tab-missoes" class="tab-content">
+            <div class="section-title">🟢 Missão Principal (Dá Level Up)</div>
+            <div class="mission-box" style="border-left-color: #00ff88;">
+                <div><strong>Concluir Projeto da Semana</strong><br><span style="font-size:11px;color:#aaa;">Média Mínima: 8.0 (Nenhuma nota &lt; 7)</span></div>
+                <button class="btn-action" onclick="ganharXp(100)">+100 XP</button>
+            </div>
 
-        <!-- ATRIBUTOS -->
-        <div class="section-title">❤️ Atributos</div>
-        <div class="points-available">PONTOS DE ATRIBUTO RESTANTES: <span id="lbl-pontos">5</span></div>
-        <div id="container-atributos"></div>
+            <div class="section-title">👑 Boss Fights (Grandes Marcos)</div>
+            <div class="mission-box" style="border-left-color: #ef4444;">
+                <div><strong>Boss 1: O Dependent (Nív. 20)</strong><br><span style="font-size:11px;color:#aaa;">Landing Page ou Vídeo Curto Sem Tutorial</span></div>
+                <button class="btn-action" style="background:#ef4444; color:white;" onclick="ganharXp(1000)">+1000 XP</button>
+            </div>
+            <div class="mission-box" style="border-left-color: #ef4444;">
+                <div><strong>Boss 2: O Autônomo (Nív. 50)</strong><br><span style="font-size:11px;color:#aaa;">Front com API ou Edição Profissional</span></div>
+                <button class="btn-action" style="background:#ef4444; color:white;" onclick="ganharXp(1000)">+1000 XP</button>
+            </div>
 
-        <!-- DIÁRIAS / MISSÕES -->
-        <div class="section-title">📅 Missões (Apenas por Execução)</div>
-        <div class="mission-box">
-            <div><strong>🟢 Missão Principal: Projeto da Semana</strong><br><span style="font-size:11px;color:#a0aec0;">Única rota para o Level Up de verdade</span></div>
-            <button class="btn-action" onclick="ganharXp(100)">+100 XP</button>
-        </div>
-        
-        <div class="mission-box" style="border-left-color: #00e5ff;">
-            <div><strong>🔵 Missão Secundária: Prática Geral</strong><br><span style="font-size:11px;color:#a0aec0;">Estudar lógica, ler documentação, inglês...</span></div>
-            <button class="btn-secundar" onclick="ganharMissaoSecundaria()">+1 Ponto</button>
-        </div>
-
-        <!-- BOSS FIGHTS -->
-        <div class="section-title">⚔️ Boss Fights (Desafios Práticos)</div>
-        <div class="mission-box" style="border-left-color: #ff3333; background: rgba(255,51,51,0.02);" id="boss-1-box">
-            <div><strong>👑 Boss 1: O Dependente (Lv. 20)</strong><br><span style="font-size:11px;color:#a0aec0;">Criar Landing Page completa / Vídeo curto sem cópia</span></div>
-            <button class="btn-action" style="background:#ff3333; color:white;" onclick="combaterBoss(1)">Desafiar</button>
-        </div>
-        <div class="mission-box" style="border-left-color: #ff3333; background: rgba(255,51,51,0.02); display:none;" id="boss-2-box">
-            <div><strong>👑 Boss 2: O Autônomo (Lv. 50)</strong><br><span style="font-size:11px;color:#a0aec0;">Front-End completo com API / Máscaras e Rotoscopia</span></div>
-            <button class="btn-action" style="background:#ff3333; color:white;" onclick="combaterBoss(2)">Desafiar</button>
-        </div>
-        <div class="mission-box" style="border-left-color: #ff3333; background: rgba(255,51,51,0.02); display:none;" id="boss-3-box">
-            <div><strong>👑 Boss 3: O Profissional (Lv. 80)</strong><br><span style="font-size:11px;color:#a0aec0;">Criar SaaS completo com Banco e IA / Sound Design avançado</span></div>
-            <button class="btn-action" style="background:#ff3333; color:white;" onclick="combaterBoss(3)">Desafiar</button>
+            <div class="section-title">🔵 Missões Secundárias (+Atributos)</div>
+            <p style="font-size:11px; color:#aaa; margin-top:-5px;">Aulas e livros não dão XP, mas geram pontos para gastar em Atributos!</p>
+            <div class="mission-box" style="border-left-color: #3b82f6;">
+                <div><strong>Treinar Execução Diária</strong><br><span style="font-size:11px;color:#aaa;">Exercícios, documentação ou arquivos</span></div>
+                <button class="btn-action" style="background:#3b82f6; color:white;" onclick="ganharPontoExtra()">+1 Ponto</button>
+            </div>
         </div>
 
-        <!-- TÍTULOS -->
-        <div class="section-title">🏆 Títulos Desbloqueados</div>
-        <div id="container-titulos"></div>
+        <div id="tab-inventario" class="tab-content">
+            <div class="section-title">💻 Ferramentas Prontas de Programação</div>
+            <div class="inventory-grid">
+                <div class="inv-item">✔ HTML</div><div class="inv-item">✔ CSS</div>
+                <div class="inv-item">✔ JavaScript</div><div class="inv-item">✔ Git & GitHub</div>
+                <div class="inv-item">✔ APIs</div><div class="inv-item">✔ React & Node</div>
+            </div>
+            <div class="section-title">🎬 Arsenal de Edição de Vídeo</div>
+            <div class="inventory-grid">
+                <div class="inv-item">✔ CapCut / Alight</div><div class="inv-item">✔ Máscaras</div>
+                <div class="inv-item">✔ Velocity & Shakes</div><div class="inv-item">✔ Rotoscopia</div>
+                <div class="inv-item">✔ Sound Design</div><div class="inv-item">✔ Color Grading</div>
+            </div>
+        </div>
 
-        <!-- INVENTÁRIO -->
-        <div class="section-title">🎒 Inventário de Ferramentas</div>
-        <div class="inventory-grid" id="container-inventario"></div>
+        <div id="tab-mundo" class="tab-content">
+            <div class="section-title">🗺️ Regiões Desbloqueadas por Nível</div>
+            <div class="map-box" id="map-reg1">
 
-        <button class="btn-reset" onclick="resetarSistema()">⚠️ Resetar Sistema Completo</button>
-    </div>
-
-    <script>
-        let nivel = parseInt(localStorage.getItem('asc_nivel')) || 1;
-        let xp = parseInt(localStorage.getItem('asc_xp')) || 0;
-        let pontosAtributo = localStorage.getItem('asc_pontos') !== null ? parseInt(localStorage.getItem('asc_pontos')) : 5;
-      
