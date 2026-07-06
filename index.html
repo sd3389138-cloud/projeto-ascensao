@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Ascensão</title>
+    <style>
+        body {
+            background: #0b0f19;
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .card {
+            background: #151c2c;
+            padding: 20px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 0 20px rgba(0,255,255,.15);
+        }
+        h1 { text-align: center; color: #00e5ff; margin-bottom: 5px; }
+        .quote { text-align: center; font-style: italic; color: #888; font-size: 12px; margin-bottom: 20px; }
+        .rank { text-align: center; font-size: 20px; font-weight: bold; margin-bottom: 20px; color: #ffb703; }
+        .xp-container { margin-bottom: 20px; }
+        .xp-text { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 5px; }
+        .xp-bg { width: 100%; height: 20px; background: #222; border-radius: 20px; overflow: hidden; }
+        .barra { height: 100%; width: 0%; background: #00ff88; transition: width 0.3s ease; box-shadow: 0 0 8px #00ff88; }
+        .section-title { border-bottom: 1px solid #00e5ff; padding-bottom: 5px; margin: 25px 0 15px 0; color: #00e5ff; font-size: 18px; text-transform: uppercase; }
+        .points-available { text-align: center; color: #ffb703; font-weight: bold; margin-bottom: 15px; background: rgba(255,183,3,0.1); padding: 8px; border-radius: 10px; }
+        .stat-row { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 10px; margin-bottom: 8px; border-radius: 10px; }
+        .stat-info { display: flex; flex-direction: column; }
+        .stat-name { font-weight: bold; }
+        .stat-desc { font-size: 12px; color: #aaa; }
+        .stat-controls { display: flex; align-items: center; gap: 10px; }
+        .stat-value { font-size: 18px; color: #00e5ff; font-weight: bold; min-width: 20px; text-align: center; }
+        .btn-add { background: #00e5ff; border: none; padding: 5px 12px; font-size: 16px; border-radius: 5px; font-weight: bold; cursor: pointer; color: #0b0f19; }
+        .btn-add:disabled { background: #444; color: #888; cursor: not-allowed; }
+        .mission-box { background: rgba(0,229,255,0.05); border-left: 4px solid #00e5ff; padding: 12px; margin-bottom: 10px; border-radius: 0 10px 10px 0; display: flex; justify-content: space-between; align-items: center; }
+        .btn-action { background: #ffb703; border: none; padding: 8px 15px; border-radius: 5px; font-weight: bold; cursor: pointer; color: #0b0f19; }
+        .inventory-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .inv-item { background: rgba(255,255,255,0.05); padding: 8px; border-radius: 8px; font-size: 14px; color: #00ff88; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🛡️ PROJETO ASCENSÃO</h1>
+        <div class="quote">"Você não evolui porque passou tempo treinando. Você evolui porque se tornou capaz de fazer o que antes era impossível."</div>
+        <div class="rank">Nível <span id="lbl-nivel">1</span> • Rank <span id="lbl-rank">E</span></div>
+
+        <div class="xp-container">
+            <div class="xp-text"><span>SISTEMA DE XP</span><span id="lbl-xp">0 / 100</span></div>
+            <div class="xp-bg"><div class="barra" id="barra-xp"></div></div>
+        </div>
+
+        <div class="section-title">❤️ Atributos</div>
+        <div class="points-available">PONTOS DISPONÍVEIS: <span id="lbl-pontos">5</span></div>
+        <div id="container-atributos"></div>
+
+        <div class="section-title">📅 Missões Diárias e Bosses</div>
+        <div class="mission-box">
+            <div><strong>🟢 Projeto da Semana</strong><br><span style="font-size:12px;color:#aaa;">Missão Principal Recomposta</span></div>
+            <button class="btn-action" onclick="ganharXp(100)">+100 XP</button>
+        </div>
+        <div class="mission-box" style="border-left-color: #ff3333;">
+            <div><strong>👑 Boss Fight</strong><br><span style="font-size:12px;color:#aaa;">Concluir sem olhar tutoriais</span></div>
+            <button class="btn-action" style="background:#ff3333; color:white;" onclick="ganharXp(1000)">+1000 XP</button>
+        </div>
+
+        <div class="section-title">🎒 Inventário de Habilidades</div>
+        <div class="inventory-grid">
+            <div class="inv-item">✔ HTML & CSS</div><div class="inv-item">✔ JavaScript</div>
+            <div class="inv-item">✔ Git & GitHub</div><div class="inv-item">✔ CapCut / Alight</div>
+            <div class="inv-item">✔ Velocity & Shakes</div><div class="inv-item">✔ Sound Design</div>
+        </div>
+    </div>
+
+    <script>
+        let nivel = 1; let xp = 0; let xpNecessario = 100; let pontosAtributo = 5;
+        const listaAtributos = [
+            { id: 'int', name: '🧠 Inteligência', desc: 'Programação e lógica' },
+            { id: 'cri', name: '🎨 Criatividade', desc: 'Soluções e designs' },
+            { id: 'vel', name: '⚡ Velocidade', desc: 'Tempo de execução' },
+            { id: 'pre', name: '🎯 Precisão', desc: 'Código e edição limpa' },
+            { id: 'dis', name: '🔥 Disciplina', desc: 'Manter rotina e missões' },
+            { id: 'com', name: '💬 Comunicação', desc: 'Apresentar projetos' }
+        ];
+        const valores = { int: 1, cri: 1, vel: 1, pre: 1, dis: 1, com: 1 };
+
+        function renderAtributos() {
+            let html = '';
+            listaAtributos.forEach(a => {
+                html += `<div class="stat-row">
+                    <div class="stat-info"><span class="stat-name">${a.name}</span><span class="stat-desc">${a.desc}</span></div>
+                    <div class="stat-controls">
+                        <span class="stat-value" id="val-${a.id}">${valores[a.id]}</span>
+                        <button class="btn-add" ${pontosAtributo === 0 ? 'disabled' : ''} onclick="addPonto('${a.id}')">+</button>
+                    </div>
+                </div>`;
+            });
+            document.getElementById('container-atributos').innerHTML = html;
+            document.getElementById('lbl-pontos').innerText = pontosAtributo;
+        }
+
+        function addPonto(id) {
+            if (pontosAtributo > 0) { valores[id]++; pontosAtributo--; renderAtributos(); }
+        }
+
+        function ganharXp(qtd) {
+            xp += qtd;
+            while (xp >= xpNecessario) {
+                xp -= xpNecessario; nivel++; pontosAtributo += 5;
+                alert(`🎉 LEVEL UP! Você alcançou o Nível ${nivel}! +5 Pontos de Atributo recebidos.`);
+            }
+            atualizarRank();
+            document.getElementById('lbl-nivel').innerText = nivel;
+            document.getElementById('lbl-xp').innerText = `${xp} / ${xpNecessario}`;
+            document.getElementById('barra-xp').style.width = `${(xp / xpNecessario) * 100}%`;
+            renderAtributos();
+        }
+
+        function atualizarRank() {
+            let rank = 'E';
+            if (nivel >= 21 && nivel <= 40) rank = 'D';
+            else if (nivel >= 41 && nivel <= 60) rank = 'C';
+            else if (nivel >= 61 && nivel <= 80) rank = 'B';
+            else if (nivel >= 81 && nivel <= 95) rank = 'A';
+            else if (nivel >= 96) rank = 'S';
+            document.getElementById('lbl-rank').innerText = rank;
+        }
+
+        renderAtributos();
+    </script>
+</body>
+</html>
