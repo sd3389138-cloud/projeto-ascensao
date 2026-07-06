@@ -26,12 +26,6 @@
         h1 { text-align: center; color: #00e5ff; margin-bottom: 5px; font-size: 24px; text-shadow: 0 0 10px rgba(0,229,255,0.4); }
         .quote { text-align: center; font-style: italic; color: #888; font-size: 11px; margin-bottom: 20px; line-height: 1.4; }
         
-        .tabs { display: flex; gap: 5px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 5px; }
-        .tab-btn { background: #1f293d; color: #a0aec0; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 12px; white-space: nowrap; }
-        .tab-btn.active { background: #00e5ff; color: #0b0f19; box-shadow: 0 0 10px rgba(0,229,255,0.3); }
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
-
         .status-header { background: rgba(0, 229, 255, 0.05); padding: 12px; border-radius: 12px; border: 1px solid rgba(0,229,255,0.2); margin-bottom: 15px; }
         .status-line { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 14px; }
         .status-val { color: #00e5ff; font-weight: bold; }
@@ -61,10 +55,6 @@
         .inventory-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         .inv-item { background: rgba(255,255,255,0.04); padding: 8px; border-radius: 8px; font-size: 13px; display: flex; align-items: center; gap: 5px; }
         
-        .title-item { background: rgba(255,255,255,0.02); padding: 10px; border-radius: 8px; margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; }
-        .title-unlocked { color: #ffb703; font-weight: bold; }
-        .title-locked { color: #555; font-style: italic; }
-
         .btn-reset { background: transparent; color: #ef4444; border: 1px solid #ef4444; padding: 8px; border-radius: 8px; width: 100%; margin-top: 15px; cursor: pointer; font-size: 11px; }
     </style>
 </head>
@@ -73,73 +63,103 @@
         <h1>🛡️ PROJETO ASCENSÃO</h1>
         <div class="quote">"Você não evolui porque passou tempo treinando. Você evolui porque se tornou capaz de fazer o que antes era impossível."</div>
 
-        <div class="tabs">
-            <button class="tab-btn active" onclick="switchTab('tab-status')">👤 Status</button>
-            <button class="tab-btn" onclick="switchTab('tab-missoes')">⚔️ Missões</button>
-            <button class="tab-btn" onclick="switchTab('tab-inventario')">🎒 Inventário</button>
-            <button class="tab-btn" onclick="switchTab('tab-mundo')">🗺️ Mundo</button>
-            <button class="tab-btn" onclick="switchTab('tab-titulos')">🏆 Títulos</button>
+        <div class="status-header">
+            <div class="status-line"><span>Nome:</span> <span class="status-val">Projeto Ascensão</span></div>
+            <div class="status-line"><span>Classe:</span> <span class="status-val">Aprendiz</span></div>
+            <div class="status-line"><span>Nível:</span> <span class="status-val" id="lbl-nivel">1 / 100</span></div>
+            <div class="status-line"><span>Rank Atual:</span> <span id="lbl-rank" style="color:#ffb703; font-weight:bold;">E</span></div>
+            <div class="status-line"><span>Região:</span> <span id="lbl-regiao" style="color:#00ff88;">🌱 Região 1 (Fundamentos)</span></div>
         </div>
 
-        <div id="tab-status" class="tab-content active">
-            <div class="status-header">
-                <div class="status-line"><span>Nome:</span> <span class="status-val">Projeto Ascensão</span></div>
-                <div class="status-line"><span>Classe:</span> <span class="status-val">Aprendiz</span></div>
-                <div class="status-line"><span>Nível:</span> <span class="status-val" id="lbl-nivel">1 / 100</span></div>
-                <div class="status-line"><span>Rank Atual:</span> <span id="lbl-rank" style="color:#ffb703; font-weight:bold;">E</span></div>
-            </div>
-
-            <div class="xp-container">
-                <div class="xp-text"><span>SISTEMA DE XP REAL (EXECUÇÃO)</span><span id="lbl-xp">0 / 100</span></div>
-                <div class="xp-bg"><div class="barra" id="barra-xp"></div></div>
-            </div>
-
-            <div class="section-title">❤️ Atributos</div>
-            <div class="points-available">PONTOS DISPONÍVEIS: <span id="lbl-pontos">5</span></div>
-            <div id="container-atributos"></div>
+        <div class="xp-container">
+            <div class="xp-text"><span>SISTEMA DE XP REAL (EXECUÇÃO)</span><span id="lbl-xp">0 / 100</span></div>
+            <div class="xp-bg"><div class="barra" id="barra-xp"></div></div>
         </div>
 
-        <div id="tab-missoes" class="tab-content">
-            <div class="section-title">🟢 Missão Principal (Dá Level Up)</div>
-            <div class="mission-box" style="border-left-color: #00ff88;">
-                <div><strong>Concluir Projeto da Semana</strong><br><span style="font-size:11px;color:#aaa;">Média Mínima: 8.0 (Nenhuma nota &lt; 7)</span></div>
-                <button class="btn-action" onclick="ganharXp(100)">+100 XP</button>
-            </div>
+        <div class="section-title">❤️ Atributos</div>
+        <div class="points-available">PONTOS DISPONÍVEIS: <span id="lbl-pontos">5</span></div>
+        <div id="container-atributos"></div>
 
-            <div class="section-title">👑 Boss Fights (Grandes Marcos)</div>
-            <div class="mission-box" style="border-left-color: #ef4444;">
-                <div><strong>Boss 1: O Dependent (Nív. 20)</strong><br><span style="font-size:11px;color:#aaa;">Landing Page ou Vídeo Curto Sem Tutorial</span></div>
-                <button class="btn-action" style="background:#ef4444; color:white;" onclick="ganharXp(1000)">+1000 XP</button>
-            </div>
-            <div class="mission-box" style="border-left-color: #ef4444;">
-                <div><strong>Boss 2: O Autônomo (Nív. 50)</strong><br><span style="font-size:11px;color:#aaa;">Front com API ou Edição Profissional</span></div>
-                <button class="btn-action" style="background:#ef4444; color:white;" onclick="ganharXp(1000)">+1000 XP</button>
-            </div>
-
-            <div class="section-title">🔵 Missões Secundárias (+Atributos)</div>
-            <p style="font-size:11px; color:#aaa; margin-top:-5px;">Aulas e livros não dão XP, mas geram pontos para gastar em Atributos!</p>
-            <div class="mission-box" style="border-left-color: #3b82f6;">
-                <div><strong>Treinar Execução Diária</strong><br><span style="font-size:11px;color:#aaa;">Exercícios, documentação ou arquivos</span></div>
-                <button class="btn-action" style="background:#3b82f6; color:white;" onclick="ganharPontoExtra()">+1 Ponto</button>
-            </div>
+        <div class="section-title">📅 Missões (Dão XP / Pontos)</div>
+        <div class="mission-box" style="border-left-color: #00ff88;">
+            <div><strong>🟢 Projeto da Semana</strong><br><span style="font-size:11px;color:#aaa;">Média Mínima: 8.0</span></div>
+            <button class="btn-action" onclick="ganharXp(100)">+100 XP</button>
+        </div>
+        <div class="mission-box" style="border-left-color: #3b82f6;">
+            <div><strong>🔵 Prática Geral Diária</strong><br><span style="font-size:11px;color:#aaa;">Treinar código ou edição</span></div>
+            <button class="btn-action" style="background:#3b82f6; color:white;" onclick="ganharPontoExtra()">+1 Ponto</button>
+        </div>
+        <div class="mission-box" style="border-left-color: #ef4444;">
+            <div><strong>👑 Boss Fight (Marcos)</strong><br><span style="font-size:11px;color:#aaa;">Criar sem copiar tutorial</span></div>
+            <button class="btn-action" style="background:#ef4444; color:white;" onclick="ganharXp(1000)">+1000 XP</button>
         </div>
 
-        <div id="tab-inventario" class="tab-content">
-            <div class="section-title">💻 Ferramentas Prontas de Programação</div>
-            <div class="inventory-grid">
-                <div class="inv-item">✔ HTML</div><div class="inv-item">✔ CSS</div>
-                <div class="inv-item">✔ JavaScript</div><div class="inv-item">✔ Git & GitHub</div>
-                <div class="inv-item">✔ APIs</div><div class="inv-item">✔ React & Node</div>
-            </div>
-            <div class="section-title">🎬 Arsenal de Edição de Vídeo</div>
-            <div class="inventory-grid">
-                <div class="inv-item">✔ CapCut / Alight</div><div class="inv-item">✔ Máscaras</div>
-                <div class="inv-item">✔ Velocity & Shakes</div><div class="inv-item">✔ Rotoscopia</div>
-                <div class="inv-item">✔ Sound Design</div><div class="inv-item">✔ Color Grading</div>
-            </div>
+        <div class="section-title">🎒 Inventário de Ferramentas</div>
+        <div class="inventory-grid">
+            <div class="inv-item">✔ HTML & CSS</div><div class="inv-item">✔ JavaScript</div>
+            <div class="inv-item">✔ Git & GitHub</div><div class="inv-item">✔ CapCut / Alight</div>
+            <div class="inv-item">✔ Velocity / Shakes</div><div class="inv-item">✔ Sound Design</div>
         </div>
 
-        <div id="tab-mundo" class="tab-content">
-            <div class="section-title">🗺️ Regiões Desbloqueadas por Nível</div>
-            <div class="map-box" id="map-reg1">
-                
+        <button class="btn-reset" onclick="resetarTudo()">⚠️ Resetar Todos os Dados</button>
+    </div>
+
+    <script>
+        let nivel = parseInt(localStorage.getItem('asc_level')) || 1;
+        let xp = parseInt(localStorage.getItem('asc_xp')) || 0;
+        let pontos = parseInt(localStorage.getItem('asc_pts')) || 5;
+        let xpNecessario = 100;
+
+        const atributosInfo = [
+            { id: 'int', name: '🧠 Inteligência', desc: 'Aprender programação e resolver bugs' },
+            { id: 'cri', name: '🎨 Criatividade', desc: 'Criar soluções e designs visuais' },
+            { id: 'vel', name: '⚡ Velocidade', desc: 'Tempo de resolução e rapidez' },
+            { id: 'pre', name: '🎯 Precisão', desc: 'Código organizado e edições limpas' },
+            { id: 'dis', name: '🔥 Disciplina', desc: 'Cumprir missões e manter rotina' },
+            { id: 'com', name: '💬 Comunicação', desc: 'Explicar o que fez e criar conteúdo' }
+        ];
+
+        let valores = {
+            int: parseInt(localStorage.getItem('asc_v_int')) || 1,
+            cri: parseInt(localStorage.getItem('asc_v_cri')) || 1,
+            vel: parseInt(localStorage.getItem('asc_v_vel')) || 1,
+            pre: parseInt(localStorage.getItem('asc_v_pre')) || 1,
+            dis: parseInt(localStorage.getItem('asc_v_dis')) || 1,
+            com: parseInt(localStorage.getItem('asc_v_com')) || 1
+        };
+
+        function renderAtributos() {
+            let html = '';
+            atributosInfo.forEach(a => {
+                html += `<div class="stat-row">
+                    <div class="stat-info"><span class="stat-name">${a.name}</span><span class="stat-desc">${a.desc}</span></div>
+                    <div class="stat-controls">
+                        <span class="stat-value">${valores[a.id]}</span>
+                        <button class="btn-add" ${pontos === 0 ? 'disabled' : ''} onclick="addPonto('${a.id}')">+</button>
+                    </div>
+                </div>`;
+            });
+            document.getElementById('container-atributos').innerHTML = html;
+            document.getElementById('lbl-pontos').innerText = pontos;
+        }
+
+        function addPonto(id) {
+            if (pontos > 0) { valores[id]++; pontos--; salvar(); renderAtributos(); }
+        }
+
+        function ganharPontoExtra() {
+            pontos++; salvar(); renderAtributos(); alert("🎯 Missão concluída! Você ganhou +1 Ponto de Atributo.");
+        }
+
+        function ganharXp(qtd) {
+            xp += qtd;
+            while (xp >= xpNecessario) {
+                xp -= xpNecessario; nivel++; pontos += 5;
+                alert(`🎉 LEVEL UP! Você alcançou o Nível ${nivel}! +5 Pontos Disponíveis.`);
+            }
+            salvar(); atualizarTela();
+        }
+
+        function salvar() {
+            localStorage.setItem('asc_level', nivel); localStorage.setItem('asc_xp', xp); localStorage.setItem('asc_pts', pontos);
+
