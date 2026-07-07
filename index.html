@@ -1,165 +1,798 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projeto Ascensão</title>
-    <style>
-        body {
-            background: #0b0f19;
-            color: white;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 15px;
-            display: flex;
-            justify-content: center;
-        }
-        .card {
-            background: #151c2c;
-            padding: 20px;
-            border-radius: 20px;
-            max-width: 500px;
-            width: 100%;
-            box-shadow: 0 0 25px rgba(0, 229, 255, 0.2);
-            border: 1px solid rgba(0, 229, 255, 0.1);
-        }
-        h1 { text-align: center; color: #00e5ff; margin-bottom: 5px; font-size: 24px; text-shadow: 0 0 10px rgba(0,229,255,0.4); }
-        .quote { text-align: center; font-style: italic; color: #888; font-size: 11px; margin-bottom: 20px; line-height: 1.4; }
-        
-        .status-header { background: rgba(0, 229, 255, 0.05); padding: 12px; border-radius: 12px; border: 1px solid rgba(0,229,255,0.2); margin-bottom: 15px; }
-        .status-line { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 14px; }
-        .status-val { color: #00e5ff; font-weight: bold; }
-        
-        .xp-container { margin-bottom: 20px; }
-        .xp-text { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
-        .xp-bg { width: 100%; height: 18px; background: #222; border-radius: 20px; overflow: hidden; border: 1px solid #333; }
-        .barra { height: 100%; width: 0%; background: #00ff88; transition: width 0.3s ease; box-shadow: 0 0 8px #00ff88; }
-        
-        .section-title { border-bottom: 1px solid rgba(0,229,255,0.3); padding-bottom: 5px; margin: 20px 0 12px 0; color: #00e5ff; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; }
-        .points-available { text-align: center; color: #ffb703; font-weight: bold; margin-bottom: 15px; background: rgba(255,183,3,0.1); padding: 8px; border-radius: 10px; font-size: 13px; }
-        
-        .stat-row { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 10px; margin-bottom: 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); }
-        .stat-info { display: flex; flex-direction: column; width: 70%; }
-        .stat-name { font-weight: bold; font-size: 14px; }
-        .stat-desc { font-size: 11px; color: #aaa; margin-top: 2px; }
-        .stat-controls { display: flex; align-items: center; gap: 10px; }
-        .stat-value { font-size: 16px; color: #00e5ff; font-weight: bold; min-width: 20px; text-align: center; }
-        .btn-add { background: #00e5ff; border: none; padding: 4px 10px; font-size: 14px; border-radius: 5px; font-weight: bold; cursor: pointer; color: #0b0f19; }
-        .btn-add:disabled { background: #334155; color: #64748b; cursor: not-allowed; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        .mission-box { background: rgba(255,255,255,0.02); border-left: 4px solid #00e5ff; padding: 12px; margin-bottom: 10px; border-radius: 0 10px 10px 0; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255,255,255,0.05); border-left-width: 4px; }
-        .btn-action { background: #ffb703; border: none; padding: 8px 12px; border-radius: 5px; font-weight: bold; cursor: pointer; color: #0b0f19; font-size: 12px; }
-        
-        .map-box { background: rgba(255,255,255,0.02); padding: 12px; border-radius: 10px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.05); }
-        .map-box.active { border-color: #00ff88; background: rgba(0,255,136,0.03); }
-        .inventory-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .inv-item { background: rgba(255,255,255,0.04); padding: 8px; border-radius: 8px; font-size: 13px; display: flex; align-items: center; gap: 5px; }
-        
-        .btn-reset { background: transparent; color: #ef4444; border: 1px solid #ef4444; padding: 8px; border-radius: 8px; width: 100%; margin-top: 15px; cursor: pointer; font-size: 11px; }
-    </style>
+<title>Projeto Ascensão</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+
+background:linear-gradient(180deg,#05080f,#111827);
+
+color:white;
+
+padding:20px;
+
+display:flex;
+
+justify-content:center;
+
+}
+
+.card{
+
+width:100%;
+
+max-width:700px;
+
+background:#151c2c;
+
+border-radius:20px;
+
+padding:20px;
+
+box-shadow:0 0 30px rgba(0,255,255,.2);
+
+border:1px solid rgba(0,255,255,.15);
+
+}
+
+h1{
+
+text-align:center;
+
+color:#00e5ff;
+
+margin-bottom:10px;
+
+}
+
+.frase{
+
+text-align:center;
+
+color:#aaa;
+
+font-size:13px;
+
+margin-bottom:20px;
+
+}
+
+.section{
+
+margin-top:20px;
+
+}
+
+.title{
+
+color:#00e5ff;
+
+font-size:18px;
+
+margin-bottom:10px;
+
+border-bottom:1px solid rgba(0,229,255,.3);
+
+padding-bottom:5px;
+
+}
+
+.status{
+
+background:#0f172a;
+
+padding:15px;
+
+border-radius:15px;
+
+margin-bottom:20px;
+
+}
+
+.status div{
+
+display:flex;
+
+justify-content:space-between;
+
+margin:6px 0;
+
+}
+
+.valor{
+
+color:#00e5ff;
+
+font-weight:bold;
+
+}
+
+.rank{
+
+color:gold;
+
+font-weight:bold;
+
+}
+
+.xp{
+
+margin-top:15px;
+
+}
+
+.barra{
+
+height:18px;
+
+background:#222;
+
+border-radius:20px;
+
+overflow:hidden;
+
+}
+
+.barra div{
+
+height:100%;
+
+width:0%;
+
+background:#00ff88;
+
+transition:.4s;
+
+}
+
+.pontos{
+
+text-align:center;
+
+background:#2a2200;
+
+color:#ffcc00;
+
+padding:10px;
+
+border-radius:10px;
+
+font-weight:bold;
+
+margin-bottom:15px;
+
+}
+
+.atributo{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+background:#1e293b;
+
+padding:10px;
+
+border-radius:10px;
+
+margin-bottom:10px;
+
+}
+
+.info{
+
+width:70%;
+
+}
+
+.nome{
+
+font-weight:bold;
+
+}
+
+.desc{
+
+font-size:12px;
+
+color:#999;
+
+margin-top:2px;
+
+}
+
+.valorAtt{
+
+font-size:18px;
+
+color:#00e5ff;
+
+margin-right:10px;
+
+}
+
+.btn{
+
+background:#00e5ff;
+
+color:#111;
+
+border:none;
+
+padding:7px 12px;
+
+border-radius:6px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+}
+
+.btn:hover{
+
+background:#00bcd4;
+
+}
+
+.btn:disabled{
+
+background:#555;
+
+cursor:not-allowed;
+
+}
+
+.missao{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+background:#1f2937;
+
+padding:12px;
+
+margin-bottom:10px;
+
+border-left:4px solid #00ff88;
+
+border-radius:10px;
+
+}
+
+.missao button{
+
+background:#00e676;
+
+border:none;
+
+padding:8px 14px;
+
+border-radius:8px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+}
+
+.inventario{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:10px;
+
+}
+
+.item{
+
+background:#1e293b;
+
+padding:10px;
+
+border-radius:10px;
+
+}
+
+.reset{
+
+margin-top:20px;
+
+width:100%;
+
+padding:12px;
+
+background:#b91c1c;
+
+border:none;
+
+color:white;
+
+font-weight:bold;
+
+border-radius:10px;
+
+cursor:pointer;
+
+}
+
+.reset:hover{
+
+background:#991b1b;
+
+}
+
+</style>
+
 </head>
+
 <body>
-    <div class="card">
-        <h1>🛡️ PROJETO ASCENSÃO</h1>
-        <div class="quote">"Você não evolui porque passou tempo treinando. Você evolui porque se tornou capaz de fazer o que antes era impossível."</div>
 
-        <div class="status-header">
-            <div class="status-line"><span>Nome:</span> <span class="status-val">Projeto Ascensão</span></div>
-            <div class="status-line"><span>Classe:</span> <span class="status-val">Aprendiz</span></div>
-            <div class="status-line"><span>Nível:</span> <span class="status-val" id="lbl-nivel">1 / 100</span></div>
-            <div class="status-line"><span>Rank Atual:</span> <span id="lbl-rank" style="color:#ffb703; font-weight:bold;">E</span></div>
-            <div class="status-line"><span>Região:</span> <span id="lbl-regiao" style="color:#00ff88;">🌱 Região 1 (Fundamentos)</span></div>
-        </div>
+<div class="card">
 
-        <div class="xp-container">
-            <div class="xp-text"><span>SISTEMA DE XP REAL (EXECUÇÃO)</span><span id="lbl-xp">0 / 100</span></div>
-            <div class="xp-bg"><div class="barra" id="barra-xp"></div></div>
-        </div>
+<h1>⚔️ PROJETO ASCENSÃO</h1>
 
-        <div class="section-title">❤️ Atributos</div>
-        <div class="points-available">PONTOS DISPONÍVEIS: <span id="lbl-pontos">5</span></div>
-        <div id="container-atributos"></div>
+<div class="frase">
 
-        <div class="section-title">📅 Missões (Dão XP / Pontos)</div>
-        <div class="mission-box" style="border-left-color: #00ff88;">
-            <div><strong>🟢 Projeto da Semana</strong><br><span style="font-size:11px;color:#aaa;">Média Mínima: 8.0</span></div>
-            <button class="btn-action" onclick="ganharXp(100)">+100 XP</button>
-        </div>
-        <div class="mission-box" style="border-left-color: #3b82f6;">
-            <div><strong>🔵 Prática Geral Diária</strong><br><span style="font-size:11px;color:#aaa;">Treinar código ou edição</span></div>
-            <button class="btn-action" style="background:#3b82f6; color:white;" onclick="ganharPontoExtra()">+1 Ponto</button>
-        </div>
-        <div class="mission-box" style="border-left-color: #ef4444;">
-            <div><strong>👑 Boss Fight (Marcos)</strong><br><span style="font-size:11px;color:#aaa;">Criar sem copiar tutorial</span></div>
-            <button class="btn-action" style="background:#ef4444; color:white;" onclick="ganharXp(1000)">+1000 XP</button>
-        </div>
+"Quem evolui todos os dias vence qualquer talento."
 
-        <div class="section-title">🎒 Inventário de Ferramentas</div>
-        <div class="inventory-grid">
-            <div class="inv-item">✔ HTML & CSS</div><div class="inv-item">✔ JavaScript</div>
-            <div class="inv-item">✔ Git & GitHub</div><div class="inv-item">✔ CapCut / Alight</div>
-            <div class="inv-item">✔ Velocity / Shakes</div><div class="inv-item">✔ Sound Design</div>
-        </div>
+</div>                    
+<!-- STATUS -->
 
-        <button class="btn-reset" onclick="resetarTudo()">⚠️ Resetar Todos os Dados</button>
-    </div>
+<div class="status">
 
-    <script>
-        let nivel = parseInt(localStorage.getItem('asc_level')) || 1;
-        let xp = parseInt(localStorage.getItem('asc_xp')) || 0;
-        let pontos = parseInt(localStorage.getItem('asc_pts')) || 5;
-        let xpNecessario = 100;
+<div><span>👤 Nome</span><span class="valor">Projeto Ascensão</span></div>
 
-        const atributosInfo = [
-            { id: 'int', name: '🧠 Inteligência', desc: 'Aprender programação e resolver bugs' },
-            { id: 'cri', name: '🎨 Criatividade', desc: 'Criar soluções e designs visuais' },
-            { id: 'vel', name: '⚡ Velocidade', desc: 'Tempo de resolução e rapidez' },
-            { id: 'pre', name: '🎯 Precisão', desc: 'Código organizado e edições limpas' },
-            { id: 'dis', name: '🔥 Disciplina', desc: 'Cumprir missões e manter rotina' },
-            { id: 'com', name: '💬 Comunicação', desc: 'Explicar o que fez e criar conteúdo' }
-        ];
+<div><span>🎖 Classe</span><span class="valor">Aprendiz</span></div>
 
-        let valores = {
-            int: parseInt(localStorage.getItem('asc_v_int')) || 1,
-            cri: parseInt(localStorage.getItem('asc_v_cri')) || 1,
-            vel: parseInt(localStorage.getItem('asc_v_vel')) || 1,
-            pre: parseInt(localStorage.getItem('asc_v_pre')) || 1,
-            dis: parseInt(localStorage.getItem('asc_v_dis')) || 1,
-            com: parseInt(localStorage.getItem('asc_v_com')) || 1
-        };
+<div><span>⭐ Nível</span><span class="valor" id="lblNivel">1</span></div>
 
-        function renderAtributos() {
-            let html = '';
-            atributosInfo.forEach(a => {
-                html += `<div class="stat-row">
-                    <div class="stat-info"><span class="stat-name">${a.name}</span><span class="stat-desc">${a.desc}</span></div>
-                    <div class="stat-controls">
-                        <span class="stat-value">${valores[a.id]}</span>
-                        <button class="btn-add" ${pontos === 0 ? 'disabled' : ''} onclick="addPonto('${a.id}')">+</button>
-                    </div>
-                </div>`;
-            });
-            document.getElementById('container-atributos').innerHTML = html;
-            document.getElementById('lbl-pontos').innerText = pontos;
-        }
+<div><span>🏆 Rank</span><span class="rank" id="lblRank">E</span></div>
 
-        function addPonto(id) {
-            if (pontos > 0) { valores[id]++; pontos--; salvar(); renderAtributos(); }
-        }
+<div><span>🗺 Região</span><span class="valor" id="lblRegiao">Fundamentos</span></div>
 
-        function ganharPontoExtra() {
-            pontos++; salvar(); renderAtributos(); alert("🎯 Missão concluída! Você ganhou +1 Ponto de Atributo.");
-        }
+</div>
 
-        function ganharXp(qtd) {
-            xp += qtd;
-            while (xp >= xpNecessario) {
-                xp -= xpNecessario; nivel++; pontos += 5;
-                alert(`🎉 LEVEL UP! Você alcançou o Nível ${nivel}! +5 Pontos Disponíveis.`);
-            }
-            salvar(); atualizarTela();
-        }
+<!-- XP -->
 
-        function salvar() {
-            localStorage.setItem('asc_level', nivel); localStorage.setItem('asc_xp', xp); localStorage.setItem('asc_pts', pontos);
+<div class="section">
+
+<div class="title">
+
+Sistema de XP
+
+</div>
+
+<div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+
+<span>Experiência</span>
+
+<span id="lblXP">0 / 100</span>
+
+</div>
+
+<div class="barra">
+
+<div id="barraXP"></div>
+
+</div>
+
+</div>
+
+<!-- ATRIBUTOS -->
+
+<div class="section">
+
+<div class="title">
+
+❤️ Atributos
+
+</div>
+
+<div class="pontos">
+
+Pontos Disponíveis:
+<span id="lblPontos">5</span>
+
+</div>
+
+<div id="listaAtributos"></div>
+
+</div>
+
+<!-- MISSÕES -->
+
+<div class="section">
+
+<div class="title">
+
+📅 Missões
+
+</div>
+
+<div class="missao">
+
+<div>
+
+<b>🟢 Projeto da Semana</b><br>
+
+<small>+100 XP</small>
+
+</div>
+
+<button onclick="ganharXP(100)">
+
+Concluir
+
+</button>
+
+</div>
+
+<div class="missao" style="border-left:4px solid #2196f3;">
+
+<div>
+
+<b>🔵 Prática Diária</b><br>
+
+<small>+1 ponto</small>
+
+</div>
+
+<button onclick="ganharPonto()">
+
+Concluir
+
+</button>
+
+</div>
+
+<div class="missao" style="border-left:4px solid #f44336;">
+
+<div>
+
+<b>👑 Boss Fight</b><br>
+
+<small>+1000 XP</small>
+
+</div>
+
+<button onclick="ganharXP(1000)">
+
+Concluir
+
+</button>
+
+</div>
+
+</div>
+
+<!-- INVENTÁRIO -->
+
+<div class="section">
+
+<div class="title">
+
+🎒 Inventário
+
+</div>
+
+<div class="inventario">
+
+<div class="item">✔ HTML</div>
+
+<div class="item">✔ CSS</div>
+
+<div class="item">✔ JavaScript</div>
+
+<div class="item">✔ GitHub</div>
+
+<div class="item">✔ CapCut</div>
+
+<div class="item">✔ Sound Design</div>
+
+</div>
+
+</div>
+
+<button class="reset" onclick="resetarTudo()">
+
+Resetar Dados
+
+</button>
+
+</div>
+
+<script>
+
+//=========================
+// SISTEMA PRINCIPAL
+//=========================
+
+let nivel = Number(localStorage.getItem("asc_nivel")) || 1;
+let xp = Number(localStorage.getItem("asc_xp")) || 0;
+let pontos = Number(localStorage.getItem("asc_pontos")) || 5;
+
+const xpBase = 100;
+
+const atributos = {
+    inteligencia: Number(localStorage.getItem("att_inteligencia")) || 1,
+    criatividade: Number(localStorage.getItem("att_criatividade")) || 1,
+    velocidade: Number(localStorage.getItem("att_velocidade")) || 1,
+    precisao: Number(localStorage.getItem("att_precisao")) || 1,
+    disciplina: Number(localStorage.getItem("att_disciplina")) || 1,
+    comunicacao: Number(localStorage.getItem("att_comunicacao")) || 1
+};
+
+const info = [
+{
+id:"inteligencia",
+nome:"🧠 Inteligência",
+desc:"Aprender programação."
+},
+{
+id:"criatividade",
+nome:"🎨 Criatividade",
+desc:"Criar soluções."
+},
+{
+id:"velocidade",
+nome:"⚡ Velocidade",
+desc:"Resolver tarefas rápido."
+},
+{
+id:"precisao",
+nome:"🎯 Precisão",
+desc:"Evitar erros."
+},
+{
+id:"disciplina",
+nome:"🔥 Disciplina",
+desc:"Manter rotina."
+},
+{
+id:"comunicacao",
+nome:"💬 Comunicação",
+desc:"Explicar projetos."
+}
+];
+
+//=========================
+// ATRIBUTOS
+//=========================
+
+function desenharAtributos(){
+
+let html="";
+
+info.forEach(att=>{
+
+html+=`
+
+<div class="atributo">
+
+<div class="info">
+
+<div class="nome">${att.nome}</div>
+
+<div class="desc">${att.desc}</div>
+
+</div>
+
+<div>
+
+<span class="valorAtt">${atributos[att.id]}</span>
+
+<button class="btn"
+
+${pontos==0?"disabled":""}
+
+onclick="adicionarPonto('${att.id}')">
+
++
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("listaAtributos").innerHTML=html;
+
+document.getElementById("lblPontos").innerText=pontos;
+
+}
+
+//=========================
+// ADICIONAR PONTO
+//=========================
+
+function adicionarPonto(id){
+
+if(pontos<=0){
+
+alert("Sem pontos disponíveis.");
+
+return;
+
+}
+
+atributos[id]++;
+
+pontos--;
+
+salvar();
+
+desenharAtributos();
+
+atualizarTela();
+
+}
+
+//=========================
+// GANHAR PONTO
+//=========================
+
+function ganharPonto(){
+
+pontos++;
+
+salvar();
+
+desenharAtributos();
+
+atualizarTela();
+
+alert("+1 ponto recebido!");
+
+}
+//=========================
+// XP E LEVEL
+//=========================
+
+function ganharXP(qtd){
+
+    xp += qtd;
+
+    while(xp >= xpBase){
+
+        xp -= xpBase;
+
+        nivel++;
+
+        pontos += 5;
+
+        alert("🎉 LEVEL UP!\nVocê chegou ao nível " + nivel + "!\n+5 pontos.");
+
+    }
+
+    salvar();
+
+    atualizarTela();
+
+    desenharAtributos();
+
+}
+
+//=========================
+// RANK
+//=========================
+
+function calcularRank(){
+
+    if(nivel>=90) return "SS";
+    if(nivel>=75) return "S";
+    if(nivel>=60) return "A";
+    if(nivel>=45) return "B";
+    if(nivel>=30) return "C";
+    if(nivel>=15) return "D";
+
+    return "E";
+
+}
+
+//=========================
+// REGIÃO
+//=========================
+
+function calcularRegiao(){
+
+    if(nivel>=90) return "🌌 Reino Supremo";
+    if(nivel>=75) return "🏰 Cidade Imperial";
+    if(nivel>=60) return "⚔️ Fortaleza";
+    if(nivel>=45) return "🌋 Montanhas";
+    if(nivel>=30) return "🌲 Floresta";
+    if(nivel>=15) return "🏞️ Vila";
+
+    return "🌱 Fundamentos";
+
+}
+
+//=========================
+// ATUALIZAR TELA
+//=========================
+
+function atualizarTela(){
+
+    document.getElementById("lblNivel").innerText=nivel;
+
+    document.getElementById("lblXP").innerText=xp+" / "+xpBase;
+
+    document.getElementById("lblRank").innerText=calcularRank();
+
+    document.getElementById("lblRegiao").innerText=calcularRegiao();
+
+    document.getElementById("lblPontos").innerText=pontos;
+
+    document.getElementById("barraXP").style.width=(xp/xpBase*100)+"%";
+
+}
+
+//=========================
+// SALVAR
+//=========================
+
+function salvar(){
+
+    localStorage.setItem("asc_nivel",nivel);
+    localStorage.setItem("asc_xp",xp);
+    localStorage.setItem("asc_pontos",pontos);
+
+    Object.keys(atributos).forEach(chave=>{
+
+        localStorage.setItem("att_"+chave,atributos[chave]);
+
+    });
+
+}
+
+//=========================
+// RESET
+//=========================
+
+function resetarTudo(){
+
+    if(!confirm("Deseja apagar todo o progresso?")) return;
+
+    localStorage.clear();
+
+    location.reload();
+
+}
+
+//=========================
+// INICIAR
+//=========================
+
+desenharAtributos();
+
+atualizarTela();
+
+</script>
+
+</body>
+
+</html>
 
